@@ -18,3 +18,13 @@ $routes->get('galeri', 'Galeri::index');
 
 $routes->get('demo', 'Demo::index');
 $routes->get('profil', 'Profil::index');
+
+// Route CRUD Buku
+$routes->get('buku', 'Buku::index');
+$routes->get('buku/tambah', 'Buku::tambah');
+$routes->post('buku/simpan', 'Buku::simpan');
+$routes->get('buku/detail/(:num)', 'Buku::detail/$1');
+$routes->get('buku/edit/(:num)', 'Buku::edit/$1');
+$routes->post('buku/update/(:num)', 'Buku::update/$1');
+$routes->get('buku/hapus/(:num)', 'Buku::hapus/$1');
+$routes->get('buku/ekspor', 'Buku::ekspor');
