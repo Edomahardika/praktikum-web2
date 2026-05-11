@@ -10,9 +10,11 @@ $routes->get('/', 'Beranda::index');
 // Route halaman tentang
 $routes->get('tentang', 'Beranda::tentang');
 // Route dengan parameter numerik
-$routes->get('pengguna/(:num)', 'Beranda::pengguna/$1');
-// Route halaman waktu
-$routes->get('waktu', 'Beranda::waktu');
+
 
 
 $routes->get('/akademik', 'Akademik::waktu');
+$routes->get('galeri', 'Galeri::index');
+
+$routes->get('demo', 'Demo::index');
+$routes->get('profil', 'Profil::index');
