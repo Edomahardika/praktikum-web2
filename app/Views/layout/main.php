@@ -30,14 +30,7 @@
             <div class='collapse navbar-collapse' id='navMenu'>
                 <ul class='navbar-nav me-auto'>
                     <li class='nav-item'>
-                        <a class='nav-link <?= (current_url() == base_url('/')) ?
-                                                'active' : '' ?>'
-                            href='<?= base_url('/') ?>'>
-                            <i class='bi bi-house'></i> Beranda
-                        </a>
-                    </li>
-                    <li class='nav-item'>
-                        <a class='nav-link <?= (uri_string() === '') ? 'active' : '' ?>'
+                        <a class='nav-link <?= (current_url() == base_url('/')) ? 'active' : '' ?>'
                             href='<?= base_url('/') ?>'>
                             <i class='bi bi-house'></i> Beranda
                         </a>
@@ -46,6 +39,12 @@
                         <a class='nav-link <?= preg_match('#^buku#', uri_string()) ? 'active' : '' ?>'
                             href='<?= base_url('buku') ?>'>
                             <i class='bi bi-journals'></i> Buku
+                        </a>
+                    </li>
+                    <li class='nav-item'>
+                        <a class='nav-link <?= preg_match('#^kategori#', uri_string()) ? 'active' : '' ?>'
+                            href='<?= base_url('kategori') ?>'>
+                            <i class='bi bi-tags'></i> Kategori
                         </a>
                     </li>
                     <li class='nav-item'>
@@ -85,14 +84,13 @@
                         <li class='breadcrumb-item'>
                             <a href='<?= base_url('/') ?>'>Beranda</a>
                         </li>
-                        <?php foreach ($breadcrumb as $crumb): ?>
-                            <?php if ($loop->last): ?>
-                                <li class='breadcrumb-item active'><?=
-                                                                    esc($crumb['label']) ?></li>
+                        <?php $last = count($breadcrumb) - 1;
+                        foreach ($breadcrumb as $i => $crumb): ?>
+                            <?php if ($i === $last): ?>
+                                <li class='breadcrumb-item active'><?= esc($crumb['label']) ?></li>
                             <?php else: ?>
                                 <li class='breadcrumb-item'>
-                                    <a href='<?= esc($crumb['url']) ?>'><?=
-                                                                        esc($crumb['label']) ?></a>
+                                    <a href='<?= esc($crumb['url']) ?>'><?= esc($crumb['label']) ?></a>
                                 </li>
                             <?php endif; ?>
                         <?php endforeach; ?>

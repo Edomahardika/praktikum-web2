@@ -1,31 +1,27 @@
-<?php
-
-/**
- * @var \CodeIgniter\View\View $this
- * @var array<int, array<string, mixed>> $buku
- * @var \CodeIgniter\Pager\Pager $pager
- * @var string $keyword
- * @var int $total
- */
-?>
-<?php $this->extend('layout/main') ?>
-<?php $this->section('content') ?>
-
+<?= $this->extend('layout/main') ?>
+<?= $this->section('content') ?>
 <div class='d-flex justify-content-between align-items-center mb-4'>
     <div>
-
         <h2><i class='bi bi-journals'></i> Daftar Buku</h2>
         <p class='text-muted mb-0'>Total: <?= $total ?> buku ditemukan</p>
     </div>
-    <a href='<?= base_url('buku/tambah') ?>' class='btn btn-primary'>
-        <i class='bi bi-plus-circle'></i> Tambah Buku
-    </a>
+    <div>
+        <a href='<?= base_url('buku/statistik') ?>' class='btn btn-info text-white me-2'>
+            <i class='bi bi-bar-chart-line'></i> Statistik Buku
+        </a>
+        <a href='<?= base_url('buku/ekspor') ?>' class='btn btn-success me-2'>
+            <i class='bi bi-filetype-csv'></i> Ekspor CSV
+        </a>
+        <a href='<?= base_url('buku/tambah') ?>' class='btn btn-primary'>
+            <i class='bi bi-plus-circle'></i> Tambah Buku
+        </a>
+    </div>
 </div>
-
 <!-- Form Pencarian -->
 <form method='GET' action='<?= base_url('buku') ?>' class='mb-4'>
     <div class='input-group'>
-        <input type='text' name='q' class='form-control' placeholder='Cari judul, penulis, atau penerbit...'
+        <input type='text' name='q' class='form-control'
+            placeholder='Cari judul, penulis, atau penerbit...'
             value='<?= esc($keyword) ?>'>
         <button class='btn btn-outline-secondary' type='submit'>
             <i class='bi bi-search'></i> Cari
@@ -37,15 +33,13 @@
         <?php endif; ?>
     </div>
 </form>
-
 <!-- Tabel Buku -->
 <?php if (empty($buku)): ?>
     <div class='text-center py-5'>
         <i class='bi bi-inbox display-1 text-muted'></i>
         <h4 class='mt-3 text-muted'>Tidak ada buku ditemukan</h4>
         <?php if ($keyword): ?>
-            <p>Coba kata kunci lain atau <a href='<?= base_url('buku') ?>'>lihat
-                    semua buku</a>.</p>
+            <p>Coba kata kunci lain atau <a href='<?= base_url('buku') ?>'>lihat semua buku</a>.</p>
         <?php endif; ?>
     </div>
 <?php else: ?>
@@ -64,22 +58,20 @@
             </thead>
             <tbody>
                 <?php foreach ($buku as $i => $b): ?>
-                    <?php /** @var array<string, mixed> $b */ ?>
                     <tr>
                         <td class='text-center'><?= ($pager->getCurrentPage() - 1) * 10 +
                                                     $i + 1 ?></td>
-                        <td><code><?= esc((string)$b['kode_buku']) ?></code></td>
+                        <td><code><?= esc($b['kode_buku']) ?></code></td>
                         <td>
-                            <strong><?= esc((string)$b['judul']) ?></strong><br>
-                            <small class='text-muted'><?= esc((string)($b['penerbit'] ?? '-')) ?>,
-                                <?= esc((string)($b['tahun'] ?? '-')) ?></small>
-
+                            <strong><?= esc($b['judul']) ?></strong><br>
+                            <small class='text-muted'><?= esc($b['penerbit'] ?? '-') ?>,
+                                <?= esc($b['tahun'] ?? '-') ?></small>
                         </td>
-                        <td><?= esc((string)$b['penulis']) ?></td>
+                        <td><?= esc($b['penulis']) ?></td>
                         <td>
                             <?php if ($b['nama_kategori']): ?>
                                 <span class='badge bg-info'><?=
-                                                            esc((string)$b['nama_kategori']) ?></span>
+                                                            esc($b['nama_kategori']) ?></span>
                             <?php else: ?>
                                 <span class='text-muted'>-</span>
                             <?php endif; ?>
@@ -96,12 +88,11 @@
                             <a href='<?= base_url('buku/edit/' . $b['id']) ?>' class='btn btn-sm btn-warning' title='Edit'>
                                 <i class='bi bi-pencil'></i>
                             </a>
-                            <a href='<?= base_url('buku/hapus/' . $b['id']) ?>' class='btn btn-sm btn-danger' title='Hapus'
-                                onclick="return confirm('Yakin ingin menghapus buku \ <?=
-                                                                                        esc((string)$b['judul'], 'js') ?>\"
-                                ?')">
-
-
+                            <a href='<?= base_url('buku/hapus/' . $b['id']) ?>'
+                                class='btn btn-sm btn-danger'
+                                title='Hapus'
+                                onclick="return confirm('Yakin ingin menghapus buku \" <?=
+                                                                                        esc($b['judul'], 'js') ?>\"?')">
                                 <i class='bi bi-trash'></i>
                             </a>
                         </td>
@@ -110,11 +101,9 @@
             </tbody>
         </table>
     </div>
-
     <!-- Paginasi -->
     <div class='d-flex justify-content-center mt-3'>
         <?= $pager->links() ?>
     </div>
 <?php endif; ?>
-
-<?php $this->endSection() ?>
+<?= $this->endSection() ?>

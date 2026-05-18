@@ -95,4 +95,56 @@ class BukuModel extends Model
                 ->get()->getResultArray(),
         ];
     }
+
+    /**
+     * Mengembalikan detail statistik yang lebih lengkap untuk halaman statistik.
+     * - total_buku
+     * - total_stok
+     * - rata_stok
+     * - distribusi_kategori (nama_kategori, jumlah_buku, jumlah_stok)
+     * - stok_terbanyak (top 5)
+     * - stok_kosong (stok = 0)
+     */
+    public function getStatistikDetail(): array
+    {
+        $db = \Config\Database::connect();
+
+        $totalBuku = (int) $this->countAllResults(false);
+
+        $row = $db->table('buku')->selectSum('stok', 'total_stok')->get()->getRowArray();
+        $totalStok = isset($row['total_stok']) ? (int) $row['total_stok'] : 0;
+
+        $rataStok = $totalBuku > 0 ? ($totalStok / $totalBuku) : 0;
+
+        // Distribusi per kategori: nama_kategori, jumlah_buku, jumlah_stok
+        $distribusi = $db->table('buku')
+            ->select('kategori.nama AS nama_kategori, COUNT(buku.id) AS jumlah_buku, SUM(buku.stok) AS jumlah_stok')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->groupBy('buku.kategori_id')
+            ->orderBy('jumlah_stok', 'DESC')
+            ->get()->getResultArray();
+
+        // 5 buku dengan stok terbanyak
+        $stokTerbanyak = $this->select('buku.id, buku.judul, buku.penulis, buku.stok, buku.kode_buku, kategori.nama AS nama_kategori')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->orderBy('buku.stok', 'DESC')
+            ->limit(5)
+            ->findAll();
+
+        // Buku dengan stok 0
+        $stokKosong = $this->select('buku.id, buku.judul, buku.penulis, buku.kode_buku, kategori.nama AS nama_kategori')
+            ->join('kategori', 'kategori.id = buku.kategori_id', 'left')
+            ->where('buku.stok', 0)
+            ->orderBy('buku.judul', 'ASC')
+            ->findAll();
+
+        return [
+            'total_buku' => $totalBuku,
+            'total_stok' => $totalStok,
+            'rata_stok' => $rataStok,
+            'distribusi_kategori' => $distribusi,
+            'stok_terbanyak' => $stokTerbanyak,
+            'stok_kosong' => $stokKosong,
+        ];
+    }
 }
